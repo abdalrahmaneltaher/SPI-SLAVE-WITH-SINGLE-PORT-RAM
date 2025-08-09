@@ -175,20 +175,22 @@ always @(posedge clk) begin
                             MISO <= tx_data[7-count];
                             count<=count+1;
                         end
+                        else
+                            control_read_add <=1;
                     end
                     else begin
                         if(count<=9) begin
                             rx_valid<=0;
                             rx_data ={rx_data[8:0],MOSI};
                             count <=count+1;
+                            
                        end
                         else begin
                             rx_valid<= 1 ;
                         end
                     end
                 end
-            default:
-                MISO<=0;
+            default:ns <= IDEL;
         endcase
     end
 end
@@ -210,3 +212,4 @@ SPI spi_slave(.clk(clk_wrapper),.rst_n(rst_n_wrapper),.ss_n(SS_n_wrapper),
                 .rx_valid(rx_valid_wrapper),.tx_data(tx_data_wrapper),.tx_valid(tx_valid_wrapper));
 spr_sync RAM(.clk(clk_wrapper),.rst_n(rst_n_wrapper),.din(rx_data_wrapper),.rx_valid(rx_valid_wrapper),.dout(tx_data_wrapper),.tx_valid(tx_valid_wrapper));
 endmodule
+
